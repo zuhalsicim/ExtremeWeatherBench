@@ -21,6 +21,14 @@ commits. Prefer this changelog when writing GitHub release notes.
   are stored as JSON strings in the netCDF files
   ([#437](https://github.com/brightbandtech/ExtremeWeatherBench/pull/437)).
 
+### Fixed
+
+- `CravenBrooksSignificantSevere` now derives dewpoint from relative humidity
+  with the new `calc.dewpoint_from_relative_humidity`. Before, it passed a
+  vapor pressure on as the dewpoint. When a dataset has both, specific
+  humidity is used first
+  ([#448](https://github.com/brightbandtech/ExtremeWeatherBench/pull/448)).
+
 ## [1.1.1] - 2026-10-15
 
 ### Added
