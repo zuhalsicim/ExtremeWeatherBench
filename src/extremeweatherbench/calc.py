@@ -1,6 +1,6 @@
 import logging
 from collections.abc import Sequence
-from typing import Literal, overload
+from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
@@ -526,29 +526,7 @@ def find_land_intersection(
     return xr.where(overlap, 1, 0)
 
 
-@overload
-def dewpoint_from_specific_humidity(
-    pressure: float, specific_humidity: float
-) -> float: ...
-
-
-@overload
-def dewpoint_from_specific_humidity(
-    pressure: xr.DataArray | float, specific_humidity: xr.DataArray
-) -> xr.DataArray: ...
-
-
-@overload
-def dewpoint_from_specific_humidity(
-    pressure: npt.NDArray[np.floating] | float,
-    specific_humidity: npt.NDArray[np.floating],
-) -> npt.NDArray[np.floating]: ...
-
-
-def dewpoint_from_specific_humidity(
-    pressure: float | npt.NDArray[np.floating] | xr.DataArray,
-    specific_humidity: float | npt.NDArray[np.floating] | xr.DataArray,
-) -> float | npt.NDArray[np.floating] | xr.DataArray:
+def dewpoint_from_specific_humidity(pressure: float, specific_humidity: float) -> float:
     r"""Calculate dewpoint from specific humidity.
 
     This computation follows the methodology used in
@@ -579,29 +557,9 @@ def dewpoint_from_specific_humidity(
     return T_d + KELVIN_TO_CELSIUS
 
 
-@overload
 def dewpoint_from_relative_humidity(
     air_temperature: float, relative_humidity: float
-) -> float: ...
-
-
-@overload
-def dewpoint_from_relative_humidity(
-    air_temperature: xr.DataArray, relative_humidity: xr.DataArray | float
-) -> xr.DataArray: ...
-
-
-@overload
-def dewpoint_from_relative_humidity(
-    air_temperature: npt.NDArray[np.floating],
-    relative_humidity: npt.NDArray[np.floating] | float,
-) -> npt.NDArray[np.floating]: ...
-
-
-def dewpoint_from_relative_humidity(
-    air_temperature: float | npt.NDArray[np.floating] | xr.DataArray,
-    relative_humidity: float | npt.NDArray[np.floating] | xr.DataArray,
-) -> float | npt.NDArray[np.floating] | xr.DataArray:
+) -> float:
     r"""Calculate dewpoint temperature from air temperature and relative humidity.
 
     Inverts the Bolton (1980) saturation vapor pressure relation using
